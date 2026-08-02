@@ -1,4 +1,4 @@
-DATA_PATH = "penguins_raw.csv"
+DATA_PATH = "dataset.csv"
 
 # Atributos que usarán los modelos como variables predictoras.
 FEATURES = [

@@ -28,7 +28,7 @@ FEATURES = ['bill_length_mm', 'bill_depth_mm', 'flipper_length_mm',
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv('penguins_raw.csv')
+    df = pd.read_csv('dataset.csv')
     df = df.dropna().reset_index(drop=True)
     le_sex = LabelEncoder()
     le_island = LabelEncoder()

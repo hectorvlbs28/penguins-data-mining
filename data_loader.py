@@ -13,11 +13,13 @@ from config import DATA_PATH, FEATURES, TARGET, TEST_SIZE, RANDOM_SEED
 # Lee el dataset desde el CSV local y elimina filas incompletas
 def load_and_clean() -> pd.DataFrame:
     df = pd.read_csv(DATA_PATH)
+    df = df.drop(columns=[c for c in ['rowid', 'year'] if c in df.columns])
+    df['sex'] = df['sex'].str.capitalize()
 
     filas_originales = len(df)
     df = df.dropna().reset_index(drop=True)
     filas_eliminadas = filas_originales - len(df)
-
+    
     print(f"Dataset cargado: {filas_originales} registros originales.")
     if filas_eliminadas > 0:
         print(f"  → {filas_eliminadas} filas eliminadas por valores faltantes.")
